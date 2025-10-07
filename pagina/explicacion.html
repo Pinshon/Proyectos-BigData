@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura de Data Pipeline - Sistema de Tráfico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+
+        .architecture-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .pipeline-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .concept-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 4px solid #e74c3c;
+        }
+
+        .concept-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+        }
+
+        .architecture-diagram {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #3498db;
+            margin: 10px 0;
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .tech-item {
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .pipeline-step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-number {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚦 Arquitectura de Data Pipeline</h1>
+            <p>Sistema de Monitoreo de Tráfico - Querétaro</p>
+            <div class="tech-stack">
+                <div class="tech-item">Python</div>
+                <div class="tech-item">Pandas</div>
+                <div class="tech-item">Dash</div>
+                <div class="tech-item">Plotly</div>
+                <div class="tech-item">ETL</div>
+            </div>
+        </div>
+
+        <!-- ARQUITECTURA PRINCIPAL -->
+        <div class="architecture-section">
+            <h2 class="section-title">🏗️ Arquitectura: Collect, Ingest, Store, Compute, Consume</h2>
+            
+            <!-- COLLECT -->
+            <div class="pipeline-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3 class="step-title">COLLECT (Recolección)</h3>
+                    <div class="code-block">
+# En tu código:<br>
+archivos_csv = [os.path.join(self.carpeta, f) <br>
+               for f in os.listdir(self.carpeta) if f.endswith(".csv")]<br>
+df_list = [pd.read_csv(f) for f in archivos_csv]
+                    </div>
+                    <p><strong>Qué es:</strong> Recopilar datos de múltiples fuentes</p>
+                    <p><strong>En tu proyecto:</strong> Los 4 archivos CSV de tráfico son tus <strong>Data Streams</strong></p>
+                    <div class="highlight">
+                        📊 <strong>Resultado:</strong> 14,665 registros recolectados de 4 archivos CSV
+                    </div>
+                </div>
+            </div>
+
+            <!-- INGEST -->
+            <div class="pipeline-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3 class="step-title">INGEST (Ingesta)</h3>
+                    <div class="code-block">
+self.raw_data = pd.concat(df_list, ignore_index=True)
+                    </div>
+                    <p><strong>Qué es:</strong> Cargar datos al sistema</p>
+                    <p><strong>En tu proyecto:</strong> Unir todos los CSVs en un solo DataFrame - esto es tu <strong>Data Load</strong></p>
+                </div>
+            </div>
+
+            <!-- STORE -->
+            <div class="pipeline-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3 class="step-title">STORE (Almacenamiento)</h3>
+                    <div class="code-block">
+self.raw_data.to_csv("data_lake/trafico_raw.csv", index=False)<br>
+self.df.to_csv("data_warehouse/trafico_procesado.csv", index=False)
+                    </div>
+                    <p><strong>Qué es:</strong> Guardar datos en repositorios</p>
+                    <p><strong>En tu proyecto:</strong></p>
+                    <ul>
+                        <li>📁 <strong>data_lake/</strong> = Data Lake (datos crudos)</li>
+                        <li>🏪 <strong>data_warehouse/</strong> = Data Warehouse (datos procesados)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- COMPUTE -->
+            <div class="pipeline-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3 class="step-title">COMPUTE (Procesamiento)</h3>
+                    <div class="code-block">
+class TrafficDataProcessor:<br>
+    def procesar_datos(self):<br>
+        # Transformaciones, clasificaciones, cálculos
+                    </div>
+                    <p><strong>Qué es:</strong> Transformar y analizar datos</p>
+                    <p><strong>En tu proyecto:</strong></p>
+                    <ul>
+                        <li>🏙️ Clasificar municipios</li>
+                        <li>🕐 Crear franjas horarias</li>
+                        <li>📈 Calcular métricas</li>
+                        <li>⚡ Esto es <strong>Batch Processing</strong> (procesamiento por lotes)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CONSUME -->
+            <div class="pipeline-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3 class="step-title">CONSUME (Consumo)</h3>
+                    <div class="code-block">
+app = Dash(__name__)<br>
+# Dashboard con gráficos interactivos
+                    </div>
+                    <p><strong>Qué es:</strong> Presentar datos para toma de decisiones</p>
+                    <p><strong>En tu proyecto:</strong> Dashboard Dash = <strong>Business Intelligence</strong> + <strong>Self-Service Analytics</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAGRAMA DE ARQUITECTURA -->
+        <div class="architecture-section">
+            <h2 class="section-title">📊 Flujo de Datos Completo</h2>
+            <div class="architecture-diagram">
+                <div style="background: #e74c3c; color: white; padding: 15px; border-radius: 10px; margin: 10px;">
+                    <strong>COLLECT</strong><br>4 archivos CSV
+                </div>
+                <div class="arrow">↓</div>
+                <div style="background: #e67e22; color: white; padding: 15px; border-radius: 10px; margin: 10px;">
+                    <strong>INGEST</strong><br>Concatenar DataFrames
+                </div>
+                <div class="arrow">↓</div>
+                <div style="background: #f39c12; color: white; padding: 15px; border-radius: 10px; margin: 10px;">
+                    <strong>STORE</strong><br>Data Lake + Data Warehouse
+                </div>
+                <div class="arrow">↓</div>
+                <div style="background: #27ae60; color: white; padding: 15px; border-radius: 10px; margin: 10px;">
+                    <strong>COMPUTE</strong><br>Batch Processing ETL
+                </div>
+                <div class="arrow">↓</div>
+                <div style="background: #3498db; color: white; padding: 15px; border-radius: 10px; margin: 10px;">
+                    <strong>CONSUME</strong><br>Dashboard Interactivo
+                </div>
+            </div>
+        </div>
+
+        <!-- TIPOS DE PIPELINES -->
+        <div class="architecture-section">
+            <h2 class="section-title">⚡ Tipos de Pipelines en tu Proyecto</h2>
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h3>Batch Pipeline</h3>
+                    <div class="code-block">
+# Procesas TODOS los datos de una vez<br>
+raw_df = loader.cargar_datos()  # 14,665 registros<br>
+processor = TrafficDataProcessor(raw_df)
+                    </div>
+                    <p><strong>Característica:</strong> Procesamiento periódico de grandes volúmenes</p>
+                </div>
+                <div class="concept-card">
+                    <h3>ETL Pipeline</h3>
+                    <div class="code-block">
+# EXTRACT: cargar_datos()<br>
+# TRANSFORM: procesar_datos() <br>
+# LOAD: guardar en data_warehouse/
+                    </div>
+                    <p><strong>Patrón:</strong> Extraer → Transformar → Cargar</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DATA STORES -->
+        <div class="architecture-section">
+            <h2 class="section-title">🏪 Data Stores (Almacenes de Datos)</h2>
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h3>Data Lake</h3>
+                    <div class="code-block">
+# Datos CRUDOS sin procesar<br>
+self.raw_data.to_csv("data_lake/trafico_raw.csv")
+                    </div>
+                    <p><strong>Contiene:</strong> Datos originales de los CSVs</p>
+                    <p><strong>Característica:</strong> Datos posiblemente desestructurados</p>
+                </div>
+                <div class="concept-card">
+                    <h3>Data Warehouse</h3>
+                    <div class="code-block">
+# Datos PROCESADOS y estructurados<br>
+self.df.to_csv("data_warehouse/trafico_procesado.csv")
+                    </div>
+                    <p><strong>Contiene:</strong> Datos limpios, con municipios clasificados, franjas horarias, métricas calculadas</p>
+                </div>
+                <div class="concept-card">
+                    <h3>Data Lakehouse</h3>
+                    <p>Tu proyecto combina ambos: Tienes el data lake (crudo) + data warehouse (procesado) en una arquitectura unificada.</p>
+                    <div class="highlight">
+                        ✅ <strong>Ventaja:</strong> Flexibilidad del Data Lake + Estructura del Data Warehouse
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROCESAMIENTO -->
+        <div class="architecture-section">
+            <h2 class="section-title">🔄 Procesamiento: Batch vs Stream</h2>
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h3>Batch Processing (Actual)</h3>
+                    <div class="code-block">
+# Procesamiento en LOTE<br>
+def cargar_datos(self):<br>
+    # Carga TODOS los archivos<br>
+    # Procesa TODOS los registros<br>
+    return df_completo
+                    </div>
+                    <p><strong>Uso actual:</strong> Procesamiento de 14,665 registros en lote</p>
+                </div>
+                <div class="concept-card">
+                    <h3>Stream Processing (Evolución)</h3>
+                    <div class="code-block">
+# Procesamiento en TIEMPO REAL<br>
+def procesar_stream(self):<br>
+    while True:<br>
+        nuevo_dato = api_trafico.get_live_data()<br>
+        procesar_instantaneamente(nuevo_dato)<br>
+        actualizar_dashboard_live()
+                    </div>
+                    <p><strong>Potencial:</strong> Datos en tiempo real de APIs de tráfico</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- APLICACIONES Y SERVICIOS -->
+        <div class="architecture-section">
+            <h2 class="section-title">🎯 Aplicaciones y Servicios</h2>
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h3>Business Intelligence (BI)</h3>
+                    <div class="code-block">
+# Tu dashboard actual<br>
+dcc.Graph(id='grafica-comparativa-municipios')<br>
+dcc.Graph(id='grafica-heatmap-horario')
+                    </div>
+                    <p><strong>Propósito:</strong> Reportes y visualizaciones para análisis empresarial</p>
+                    <div class="highlight">
+                        📈 <strong>Implementado:</strong> Dashboard con KPIs y métricas de tráfico
+                    </div>
+                </div>
+                <div class="concept-card">
+                    <h3>Self-Service Analytics</h3>
+                    <div class="code-block">
+dcc.Dropdown(id='dropdown-municipio')<br>
+dcc.Dropdown(id='dropdown-franja')
+                    </div>
+                    <p><strong>Propósito:</strong> Permite a no-técnicos explorar datos por sí mismos</p>
+                    <div class="highlight">
+                        🎛️ <strong>Implementado:</strong> Filtros interactivos para usuarios finales
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESUMEN EJECUTIVO -->
+        <div class="architecture-section" style="background: linear-gradient(135deg, #2c3e50, #34495e); color: white;">
+            <h2 class="section-title" style="color: white; border-color: #3498db;">🚀 Resumen Ejecutivo</h2>
+            <div style="text-align: center; padding: 20px;">
+                <h3 style="margin-bottom: 20px; font-size: 1.5em;">¡Has implementado un Data Pipeline completo!</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px;">
+                        <div style="font-size: 2em;">📊</div>
+                        <strong>14,665</strong><br>Registros Procesados
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px;">
+                        <div style="font-size: 2em;">🏙️</div>
+                        <strong>5</strong><br>Municipios Analizados
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px;">
+                        <div style="font-size: 2em;">🕐</div>
+                        <strong>3</strong><br>Franjas Horarias
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px;">
+                        <div style="font-size: 2em;">⚡</div>
+                        <strong>ETL + BI</strong><br>Arquitectura Completa
+                    </div>
+                </div>
+                <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <h4 style="margin-bottom: 15px;">✅ Componentes Implementados</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; text-align: left;">
+                        <div>• Data Pipeline Completo ETL</div>
+                        <div>• Data Lake + Data Warehouse</div>
+                        <div>• Batch Processing</div>
+                        <div>• Business Intelligence</div>
+                        <div>• Self-Service Analytics</div>
+                        <div>• Dashboard Interactivo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Efecto de scroll suave para mejor presentación
+        document.addEventListener('DOMContentLoaded', function() {
+            const steps = document.querySelectorAll('.pipeline-step');
+            
+            steps.forEach((step, index) => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    step.style.transition = 'all 0.6s ease';
+                    step.style.opacity = '1';
+                    step.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
